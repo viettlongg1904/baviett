@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>baviett — Director / Creative / VFX &amp; 3D Artist</title>
+
+  <!-- Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./baviett — Director _ Creative _ VFX &amp; 3D Artist_files/css2" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #030305;
+      --black-2: #090a0d;
+      --silver: #d6d9df;
+      --chrome: #f4f6fb;
+      --muted: rgba(230, 235, 245, 0.68);
+      --glass: rgba(255, 255, 255, 0.095);
+      --glass-strong: rgba(255, 255, 255, 0.16);
+      --stroke: rgba(255, 255, 255, 0.24);
+      --shadow: rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--black);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      color: var(--chrome);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 82% 22%, rgba(142, 155, 178, 0.22), transparent 30%),
+        linear-gradient(145deg, #010103 0%, #090a0e 45%, #020204 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.44;
+    }
+
+    #webgl {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.08;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    .page {
+      position: relative;
+      z-index: 3;
+    }
+
+    .nav {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.055));
+      box-shadow: 0 20px 70px rgba(0,0,0,0.28), inset 0 0 20px rgba(255,255,255,0.035);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: 240ms ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: #030305;
+      background: linear-gradient(135deg, #ffffff, #aeb5c4 42%, #f8f8fa);
+      box-shadow: 0 0 24px rgba(255,255,255,0.28);
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 7vw 80px;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      color: rgba(255,255,255,0.72);
+      background: rgba(255,255,255,0.055);
+      backdrop-filter: blur(18px);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 18px rgba(255,255,255,0.9);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 960px;
+      font-size: clamp(64px, 12vw, 176px);
+      line-height: 0.82;
+      letter-spacing: -0.09em;
+      font-weight: 700;
+      text-transform: lowercase;
+      background: linear-gradient(105deg, #ffffff 0%, #9ea5b1 28%, #ffffff 48%, #686d78 72%, #ffffff 100%);
+      background-size: 180% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: chromeMove 8s linear infinite;
+      text-shadow: 0 20px 90px rgba(255,255,255,0.12);
+    }
+
+    @keyframes chromeMove {
+      from { background-position: 0% center; }
+      to { background-position: 180% center; }
+    }
+
+    .lead {
+      max-width: 660px;
+      margin: 28px 0 34px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 26px);
+      line-height: 1.38;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 20px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      color: var(--chrome);
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.055));
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.045), 0 20px 55px rgba(0,0,0,0.24);
+      backdrop-filter: blur(22px) saturate(150%);
+      transition: transform 240ms ease, border 240ms ease, background 240ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.48);
+      background: linear-gradient(135deg, rgba(255,255,255,0.26), rgba(255,255,255,0.08));
+    }
+
+    .model-card,
+    .glass-panel,
+    .project-card {
+      border: 1px solid var(--stroke);
+      border-radius: 34px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.045)),
+        linear-gradient(45deg, rgba(255,255,255,0.08), transparent 45%);
+      box-shadow: 0 30px 110px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.2);
+      backdrop-filter: blur(26px) saturate(155%);
+      -webkit-backdrop-filter: blur(26px) saturate(155%);
+    }
+
+    .model-card {
+      min-height: 440px;
+      padding: 24px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .model-card .caption {
+      color: rgba(255,255,255,0.68);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 26px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 88px);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+    }
+
+    .section-copy {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .projects {
+      display: block;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 330px;
+      padding: 18px;
+      overflow: hidden;
+      transition: 260ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,255,255,0.42);
+    }
+
+    .project-media {
+      position: absolute;
+      inset: 0;
+      opacity: 0.42;
+      background:
+        radial-gradient(circle at 35% 25%, rgba(255,255,255,0.65), transparent 18%),
+        linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02)),
+        #111318;
+      transform: scale(1.02);
+    }
+
+    .project-card video,
+    .project-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.62;
+    }
+
+    .project-info {
+      position: relative;
+      z-index: 1;
+      min-height: 294px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #050507;
+      background: linear-gradient(135deg, #fff, #9fa6b2);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .project-info p {
+      margin: 0;
+      color: rgba(255,255,255,0.68);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .about-contact {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .glass-panel {
+      padding: clamp(24px, 4vw, 48px);
+    }
+
+    .glass-panel p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .pipeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .pipeline div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.13);
+      color: rgba(255,255,255,0.78);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .contact-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      color: var(--chrome);
+      text-decoration: none;
+      background: rgba(255,255,255,0.055);
+      transition: 240ms ease;
+    }
+
+    .contact-list a:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateX(5px);
+    }
+
+    .status {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 10;
+      max-width: min(360px, calc(100vw - 44px));
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      color: rgba(255,255,255,0.68);
+      font-size: 12px;
+      line-height: 1.45;
+      background: rgba(255,255,255,0.075);
+      backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 1060px) {
+      .hero,
+      .about-contact { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .model-card { min-height: 320px; }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        width: calc(100vw - 24px);
+        justify-content: space-between;
+        top: 12px;
+      }
+      .nav a { padding: 9px 9px; font-size: 11px; }
+      section { padding: 100px 18px 60px; }
+      .section-header { display: block; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="webgl" data-engine="three.js r164" width="1357" height="996" style="width: 1357px; height: 996px; touch-action: none;"></canvas>
+  <div class="noise"></div>
+
+  <nav class="nav">
+    <a href="file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html#home" class="active">Home</a>
+    <a href="file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html#projects">Projects</a>
+    <a href="file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html#about">About</a>
+    <a href="file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html#contact">Contact</a>
+  </nav>
+
+  <main class="page">
+    <section id="home" class="hero">
+      <div>
+        <span class="eyebrow">Director / Creative / VFX + 3D Artist</span>
+        <h1>baviett</h1>
+        <p class="lead">A cinematic portfolio for directing, creative development, VFX composition, 3D integration, and stylized visual systems.</p>
+        <div class="actions">
+          <a class="btn" href="file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html#projects">View work →</a>
+          <a class="btn" href="file:///C:/Users/Admin/Downloads/baviett_liquid_glass_portfolio%20(1).html#contact">Start a project</a>
+        </div>
+      </div>
+
+      <aside class="model-card">
+        <div class="caption">Interactive FBX background. Move your cursor — the eyes track it. Replace the contact links and project media with your real work.</div>
+      </aside>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="section-header">
+        <h2>selected<br>work</h2>
+        <p class="section-copy">Eight slots for films, commercials, music videos, VFX breakdowns, 3D experiments, and director treatments.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-media"></div>
+          <!-- Replace with: <video src="project-01.mp4" muted loop playsinline></video> -->
+          <div class="project-info"><span class="tag">Film</span><div><h3>Project 01</h3><p>Direction, edit, look development.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">VFX</span><div><h3>Project 02</h3><p>Compositing, cleanup, CG integration.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">3D</span><div><h3>Project 03</h3><p>Creature/object animation and render design.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">Creative</span><div><h3>Project 04</h3><p>Concept, treatment, art direction.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">MV</span><div><h3>Project 05</h3><p>Music video direction and post pipeline.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">CGI</span><div><h3>Project 06</h3><p>Hard-surface assets and scene integration.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">Edit</span><div><h3>Project 07</h3><p>Editorial rhythm, sound cuts, color mood.</p></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-media"></div>
+          <div class="project-info"><span class="tag">R&amp;D</span><div><h3>Project 08</h3><p>Experimental motion, shaders, interactive tests.</p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about-contact">
+      <div class="glass-panel">
+        <h2>about</h2>
+        <p>baviett works across direction, creative systems, VFX, and 3D to build images with atmosphere, rhythm, and surreal polish. The work blends cinematic composition with technical post-production, from early concept to final frame.</p>
+        <div class="pipeline">
+          <div><span>01</span><strong>Direction + Creative Concept</strong></div>
+          <div><span>02</span><strong>Editing + Visual Rhythm</strong></div>
+          <div><span>03</span><strong>VFX Composition</strong></div>
+          <div><span>04</span><strong>3D Integration + Lookdev</strong></div>
+        </div>
+      </div>
+
+      <div id="contact" class="glass-panel">
+        <h2>contact</h2>
+        <p>Available for films, music videos, commercials, creative direction, and post-heavy visual pieces.</p>
+        <div class="contact-list">
+          <a href="mailto:yourmail@example.com"><span>Email</span><strong>yourmail@example.com</strong></a>
+          <a href="https://instagram.com/yourhandle" target="_blank" rel="noreferrer"><span>Instagram</span><strong>@yourhandle</strong></a>
+          <a href="https://wa.me/84000000000" target="_blank" rel="noreferrer"><span>WhatsApp</span><strong>+84 000 000 000</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="status" id="status">Could not load <strong>denho.fbx</strong>. Use a local server and keep the FBX beside this HTML file.</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const MODEL_PATH = "./denho.fbx"; // keep denho.fbx beside this HTML file
+
+    const canvas = document.querySelector("#webgl");
+    const status = document.querySelector("#status");
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x030305, 0.038);
+
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(0, 1.35, 7.2);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enabled = false;
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x111118, 1.6);
+    scene.add(hemi);
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.8);
+    key.position.set(4, 5, 6);
+    scene.add(key);
+
+    const rim = new THREE.PointLight(0xbcc7ff, 12, 18);
+    rim.position.set(-4, 2.5, 3);
+    scene.add(rim);
+
+    const fill = new THREE.PointLight(0xffffff, 4, 14);
+    fill.position.set(2, -1, 4);
+    scene.add(fill);
+
+    const chromeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xd8dce6,
+      metalness: 0.82,
+      roughness: 0.18,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08,
+      reflectivity: 0.95
+    });
+
+    const eyeWhiteMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf4f6fb,
+      metalness: 0.12,
+      roughness: 0.13,
+      transmission: 0.1,
+      thickness: 0.3,
+      clearcoat: 1
+    });
+
+    const pupilMat = new THREE.MeshPhysicalMaterial({
+      color: 0x050507,
+      metalness: 0.2,
+      roughness: 0.25,
+      clearcoat: 1
+    });
+
+    const pointer = new THREE.Vector2(0, 0);
+    const smoothPointer = new THREE.Vector2(0, 0);
+    const eyeTargets = [];
+    let loadedModel = null;
+
+    function makeFallbackEyes(parent) {
+      const eyeGroup = new THREE.Group();
+      eyeGroup.name = "cursor_tracking_eyes_generated";
+      eyeGroup.position.set(0, 1.15, 0.78);
+      parent.add(eyeGroup);
+
+      const eyeGeo = new THREE.SphereGeometry(0.16, 48, 24);
+      const pupilGeo = new THREE.SphereGeometry(0.055, 32, 16);
+
+      [-0.22, 0.22].forEach((x) => {
+        const socket = new THREE.Group();
+        socket.position.x = x;
+        eyeGroup.add(socket);
+
+        const white = new THREE.Mesh(eyeGeo, eyeWhiteMat);
+        white.scale.set(1.12, 0.9, 0.62);
+        socket.add(white);
+
+        const pupil = new THREE.Mesh(pupilGeo, pupilMat);
+        pupil.position.set(0, 0, 0.115);
+        pupil.scale.set(1, 1, 0.35);
+        socket.add(pupil);
+        eyeTargets.push({ socket, pupil, basePupilZ: 0.115 });
+      });
+    }
+
+    function findExistingEyes(model) {
+      const found = [];
+      model.traverse((obj) => {
+        const n = obj.name.toLowerCase();
+        if (obj.isMesh && /(eye|pupil|iris|eyeball|mắt|mat)/i.test(n)) found.push(obj);
+      });
+
+      // If the FBX already has eye / pupil meshes, rotate their parent/socket.
+      found.forEach((mesh) => {
+        const socket = mesh.parent || mesh;
+        eyeTargets.push({ socket, pupil: mesh, basePupilZ: 0 });
+      });
+
+      return found.length;
+    }
+
+    const loader = new FBXLoader();
+    loader.load(
+      MODEL_PATH,
+      (fbx) => {
+        loadedModel = fbx;
+        root.add(fbx);
+
+        const box = new THREE.Box3().setFromObject(fbx);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        fbx.position.sub(center);
+        const maxAxis = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 2.25 / maxAxis;
+        fbx.scale.setScalar(scale);
+        fbx.position.y -= 0.1;
+        fbx.position.x += 1.6;
+
+        fbx.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (!obj.material) obj.material = chromeMat;
+            if (Array.isArray(obj.material)) {
+              obj.material = obj.material.map((m) => {
+                m.metalness = Math.max(m.metalness || 0, 0.2);
+                m.roughness = Math.min(m.roughness || 0.35, 0.42);
+                return m;
+              });
+            } else {
+              obj.material.metalness = Math.max(obj.material.metalness || 0, 0.2);
+              obj.material.roughness = Math.min(obj.material.roughness || 0.35, 0.42);
+            }
+          }
+        });
+
+        const eyeCount = findExistingEyes(fbx);
+        if (!eyeCount) makeFallbackEyes(fbx);
+
+        status.innerHTML = eyeCount
+          ? `FBX loaded. Found <strong>${eyeCount}</strong> eye-like mesh(es). Cursor tracking is active.`
+          : `FBX loaded. No named eye meshes found, so generated cursor-tracking eyes were added.`;
+      },
+      (xhr) => {
+        if (xhr.total) {
+          const pct = Math.round((xhr.loaded / xhr.total) * 100);
+          status.innerHTML = `Loading FBX model: <strong>${pct}%</strong>`;
+        }
+      },
+      (err) => {
+        console.error(err);
+        status.innerHTML = `Could not load <strong>denho.fbx</strong>. Use a local server and keep the FBX beside this HTML file.`;
+        makeFallbackEyes(root);
+      }
+    );
+
+    // Chrome floating particles
+    const particles = new THREE.BufferGeometry();
+    const count = 900;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3 + 0] = (Math.random() - 0.5) * 18;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    }
+    particles.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xdfe4ee,
+      size: 0.015,
+      transparent: true,
+      opacity: 0.55
+    });
+    const pointField = new THREE.Points(particles, particleMat);
+    scene.add(pointField);
+
+    function onPointerMove(e) {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    }
+    window.addEventListener("pointermove", onPointerMove);
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      smoothPointer.lerp(pointer, 0.085);
+
+      root.rotation.y = smoothPointer.x * 0.18;
+      root.rotation.x = -smoothPointer.y * 0.06;
+      pointField.rotation.y += 0.0008;
+      pointField.rotation.x += 0.00025;
+
+      eyeTargets.forEach(({ socket, pupil, basePupilZ }) => {
+        socket.rotation.y = THREE.MathUtils.lerp(socket.rotation.y, smoothPointer.x * 0.42, 0.16);
+        socket.rotation.x = THREE.MathUtils.lerp(socket.rotation.x, -smoothPointer.y * 0.34, 0.16);
+
+        if (pupil && pupil.position) {
+          pupil.position.x = THREE.MathUtils.lerp(pupil.position.x, smoothPointer.x * 0.035, 0.22);
+          pupil.position.y = THREE.MathUtils.lerp(pupil.position.y, smoothPointer.y * 0.028, 0.22);
+          if (basePupilZ) pupil.position.z = basePupilZ;
+        }
+      });
+
+      const scrollY = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+      camera.position.y = 1.35 - scrollY * 0.65;
+      camera.position.z = 7.2 - scrollY * 0.5;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Nav active state
+    const links = [...document.querySelectorAll(".nav a")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY + window.innerHeight * 0.36;
+      sections.forEach((sec, i) => {
+        if (!sec) return;
+        const active = y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight;
+        links[i].classList.toggle("active", active);
+      });
+    });
+  </script>
+
+
+</body></html>
